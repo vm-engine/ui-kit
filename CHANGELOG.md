@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.2.0 (2026-12-03)
+
+### Added
+
+- **`<x-ui::toastr>`:** a toast stack for session flashes (`success`, `info`, `warning`, `danger`) and `ui-notify` window events, with a `message` variant for sender avatars. CSP-safe Alpine (`uiToastr`, `uiToastrItem`), auto-dismiss after 8 seconds that pauses on hover. Served as `js/toastr.js`. It sits next to `<flux:toast />` and does not replace it.
+- Translations for the toast titles and the dismiss label (English and Indonesian).
+- Demo page: a `toastr` section with a button per variant, a server-side `ui-notify` dispatched from a Livewire action, and a flash-then-redirect button; listed in the command palette's demo results.
+
+### Notes
+
+- webms 0.2.0 requires this version: its admin shell renders `<x-ui::toastr />` and `<x-ui::confirm-dialog />`. No other ui-kit component changed.
+
 ## 0.1.1 (2026-12-03)
 
 ### Fixed

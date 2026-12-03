@@ -44,6 +44,7 @@ final class AssetController
         'js/file-drop.js' => self::JS,
         'js/rte.js' => self::JS,
         'js/command-palette.js' => self::JS,
+        'js/toastr.js' => self::JS,
         // Sample image for the opt-in demo page (/ui-kit-demo).
         'demo/sample.svg' => 'image/svg+xml',
     ];

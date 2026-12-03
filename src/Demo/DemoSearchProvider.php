@@ -35,6 +35,7 @@ final class DemoSearchProvider implements SearchProvider
         'kanban' => ['Kanban', 'view-columns'],
         'calendar' => ['Calendar', 'calendar-days'],
         'rte' => ['Rich-text editor', 'pencil-square'],
+        'toastr' => ['Toastr', 'chat-bubble-left'],
         'notifications' => ['Notifications and command palette', 'bell'],
     ];
 

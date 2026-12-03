@@ -54,4 +54,9 @@ return [
     'mark_all_read' => 'Mark all as read',
     'view_all' => 'View all',
     'no_notifications' => 'No notifications yet.',
+    'toast_success' => 'Success',
+    'toast_info' => 'Information',
+    'toast_warning' => 'Warning',
+    'toast_danger' => 'Error',
+    'dismiss' => 'Dismiss',
 ];

@@ -53,6 +53,7 @@ That file tells Tailwind to scan the package's views and classes, and adds the f
 ```blade
 <flux:toast />                       {{-- if your layout doesn't have it yet --}}
 <x-ui::confirm-dialog />              {{-- used by <x-ui::confirm-button> --}}
+<x-ui::toastr />                      {{-- optional: flashes + `ui-notify` events, see "toastr" --}}
 
 {{-- optional --}}
 <livewire:ui::notifications.bell />   {{-- in your header/toolbar --}}
@@ -288,6 +289,25 @@ The split pane remembers its width per `storage-key` and resizes by drag or ←/
 ```
 
 Stat tile props (Synapse parity): `icon`, `color`, `label`, `value`, `value-color`, `bordered`, `variant` (`tile`/`card`), `icon-position` (`left`/`title`/`background`), `icon-background`, `tinted`, `sublabel`, `sublabel-color`, `href`, `clickable`.
+
+### toastr
+
+A toast stack for flash messages and one-off notices. Place `<x-ui::toastr />` once in the layout, outside any Livewire component. It shows:
+
+- session flashes `success`, `info`, `warning` and `danger` when the page loads (`->with('success', 'Saved.')`), and
+- any `ui-notify` window event, from Livewire or from Alpine:
+
+```php
+$this->dispatch('ui-notify', variant: 'success', title: 'Saved', message: 'The page was updated.');
+```
+
+```blade
+<button x-on:click="$dispatch('ui-notify', { variant: 'info', message: 'Copied' })">Copy</button>
+```
+
+Variants: `success`, `info`, `warning`, `danger`, and `message` (needs `sender: { name, avatar }`; shows the avatar and the sender's name as the heading). An unknown variant falls back to `info`. Toasts dismiss after 8 seconds, pause while the pointer is over the stack, and the stack keeps the newest 20.
+
+`<flux:toast />` (used by the notifications bell through `Flux::toast()`) is independent. Both can sit in one layout.
 
 ## Notifications
 

@@ -54,4 +54,9 @@ return [
     'mark_all_read' => 'Tandai semua sudah dibaca',
     'view_all' => 'Lihat semua',
     'no_notifications' => 'Belum ada notifikasi.',
+    'toast_success' => 'Berhasil',
+    'toast_info' => 'Informasi',
+    'toast_warning' => 'Peringatan',
+    'toast_danger' => 'Kesalahan',
+    'dismiss' => 'Tutup',
 ];

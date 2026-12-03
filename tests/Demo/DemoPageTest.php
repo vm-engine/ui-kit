@@ -32,3 +32,13 @@ it('hides the file-manager editor when file-manager is not installed', function 
 it('uses the package sample image for the lightbox', function (): void {
     Livewire::actingAs(makeUser())->test('ui::demo')->assertSeeHtml('demo/sample.svg');
 });
+
+it('dispatches ui-notify from the server and flashes before a redirect', function (): void {
+    Livewire::actingAs(makeUser())->test('ui::demo')
+        ->call('notifyFromServer')
+        ->assertDispatched('ui-notify', variant: 'success', title: 'From Livewire', message: 'Dispatched by the server.')
+        ->call('flashAndReload')
+        ->assertRedirect(route('ui-kit.demo'));
+
+    expect(session('warning'))->toBe('Flashed before the redirect.');
+});

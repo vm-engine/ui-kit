@@ -258,6 +258,19 @@ new class extends Component
         Flux::toast('Saved (demo).');
     }
 
+    /** Server-side `ui-notify`, the path other packages use from Livewire actions. */
+    public function notifyFromServer(): void
+    {
+        $this->dispatch('ui-notify', variant: 'success', title: 'From Livewire', message: 'Dispatched by the server.');
+    }
+
+    /** A session flash survives the redirect and shows when the page reloads. */
+    public function flashAndReload(): void
+    {
+        session()->flash('warning', 'Flashed before the redirect.');
+        $this->redirect(route('ui-kit.demo'));
+    }
+
     public function hasFileManager(): bool
     {
         return class_exists(AssetController::class);
