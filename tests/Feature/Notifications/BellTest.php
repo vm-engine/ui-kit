@@ -88,3 +88,11 @@ it('renders nothing without the notifications table', function (): void {
     Livewire::actingAs(makeUser())->test('ui::notifications.bell')
         ->assertDontSeeHtml('aria-label="'.__('ui-kit::ui.notifications').'"');
 });
+
+it('ignores replies that land after the bell left the page', function (): void {
+    // A poll in flight during wire:navigate would otherwise morph the torn-down bell, whose
+    // Alpine state is gone, so "open" resolves to window.open ("Illegal invocation").
+    Livewire::actingAs(makeUser())->test('ui::notifications.bell')
+        ->assertSeeHtml('$wire.$interceptMessage(')
+        ->assertSeeHtml('if (! $wire.$el.isConnected) cancel();');
+});

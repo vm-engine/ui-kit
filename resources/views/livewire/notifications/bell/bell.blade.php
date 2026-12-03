@@ -8,6 +8,19 @@
     @endif
 >
     @if ($enabled)
+        {{-- Livewire 4 still applies a reply that lands after wire:navigate tore this bell down
+             (a poll in flight). Its morph re-initialises the dead panel without the root's x-data,
+             so "open" resolves to window.open ("Illegal invocation"). Drop replies once the bell
+             has left the page. @script runs once per bell, unlike x-init, which would also call
+             the unregister function that $interceptMessage returns. --}}
+        @script
+            <script>
+                $wire.$interceptMessage(({ cancel, onSuccess }) => onSuccess(() => {
+                    if (! $wire.$el.isConnected) cancel();
+                }));
+            </script>
+        @endscript
+
         <flux:button
             variant="ghost"
             size="sm"

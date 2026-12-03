@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-03)
+
+### Fixed
+
+- **Notifications bell:** a poll reply that landed after `wire:navigate` had replaced the page was still applied to the old, removed bell, logging "Alpine Expression Error: Illegal invocation (open)". The bell now drops replies once it has left the page.
+
 ## 0.1.0 (2026-11-17)
 
 First release: Synapse v3.11.0 components ported to a standalone package that sits next to free Flux.
