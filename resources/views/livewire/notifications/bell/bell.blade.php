@@ -28,7 +28,7 @@
             aria-label="{{ __('ui-kit::ui.notifications') }}"
             x-bind:aria-expanded="open ? 'true' : 'false'"
             x-on:click="open = ! open; if (open) $wire.openPanel()"
-        />
+            tooltip="{{ __('ui-kit::ui.notifications') }}" />
         @if ($this->unreadCount > 0)
             <span
                 data-ui-unread-count="{{ $this->unreadCount }}"

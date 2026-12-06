@@ -14,21 +14,26 @@
 
 @php
     $trail = $breadcrumbs === [] ? null : $breadcrumbs;
+    $besideTitle = $trail && ! $description && ! isset($actions);
 @endphp
 
 <div {{ $attributes->class('mb-[18px] flex flex-col gap-1') }}>
-    {{-- With a description the trail shares its line; without one it moves up beside the title. --}}
-    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+    {{-- The trail shares the description's line; with neither a description nor actions it moves up beside the title. --}}
+    <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
         <flux:heading size="xl" level="1">{{ $title }}</flux:heading>
 
-        @if ($trail && ! $description)
+        @if ($besideTitle)
             @include('ui-kit::partials.breadcrumb-trail', ['crumbs' => $trail])
+        @elseif (isset($actions))
+            <div class="flex flex-wrap items-center gap-2">{{ $actions }}</div>
         @endif
     </div>
 
-    @if ($description)
+    @if ($description || ($trail && ! $besideTitle))
         <div class="flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            <flux:text>{{ $description }}</flux:text>
+            @if ($description)
+                <flux:text style="max-width: 50%">{{ $description }}</flux:text>
+            @endif
 
             @if ($trail)
                 @include('ui-kit::partials.breadcrumb-trail', ['crumbs' => $trail])

@@ -103,3 +103,9 @@ it('marks a filter control so the bar can chip its selected value', function ():
 
     expect($html)->toContain('data-filter="status"')->toContain('data-filter-label="Status"');
 });
+
+it('puts page actions beside the title and the breadcrumbs on the line below', function (): void {
+    $html = render('<x-ui::page-header title="Edit" :breadcrumbs="[[\'label\' => \'Home\'], [\'label\' => \'Edit\']]"><x-slot:actions><button>SAVE</button></x-slot:actions></x-ui::page-header>');
+
+    expect($html)->toContain('SAVE')->and(strpos($html, 'SAVE'))->toBeLessThan(strpos($html, 'aria-current'));
+});

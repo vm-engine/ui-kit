@@ -17,7 +17,7 @@
             x-on:click="$flux.modal('ui-command-palette').show()"
             x-on:keydown.ctrl.k.window.prevent="$flux.modal('ui-command-palette').show()"
             x-on:keydown.meta.k.window.prevent="$flux.modal('ui-command-palette').show()"
-        />
+            tooltip="{{ __('ui-kit::ui.search') }}" />
                 {{-- Not @teleport-ed: Livewire swaps teleported content on every re-render, which
              replaces the focused search input and loses the keyboard focus. Place the palette
              in a container that is always rendered (a <dialog> can't show inside display:none). --}}

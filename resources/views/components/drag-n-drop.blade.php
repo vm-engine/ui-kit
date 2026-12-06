@@ -80,7 +80,7 @@
             icon="x-mark"
             aria-label="{{ __('ui-kit::ui.remove') }}"
             x-on:click="removeFile()"
-        />
+            tooltip="{{ __('ui-kit::ui.remove') }}" />
     </div>
 
     <p

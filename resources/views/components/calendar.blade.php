@@ -15,7 +15,7 @@
                     icon="chevron-left"
                     aria-label="{{ __('ui-kit::ui.previous_month') }}"
                     wire:click="{{ $navMethod }}('{{ $previousMonth() }}')"
-                />
+                    tooltip="{{ __('ui-kit::ui.previous_month') }}" />
                 <flux:button
                     size="sm"
                     variant="ghost"
@@ -27,7 +27,7 @@
                     icon="chevron-right"
                     aria-label="{{ __('ui-kit::ui.next_month') }}"
                     wire:click="{{ $navMethod }}('{{ $nextMonth() }}')"
-                />
+                    tooltip="{{ __('ui-kit::ui.next_month') }}" />
             </div>
         @endif
     </div>
