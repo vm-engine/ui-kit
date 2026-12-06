@@ -59,4 +59,10 @@ return [
     'toast_warning' => 'Peringatan',
     'toast_danger' => 'Kesalahan',
     'dismiss' => 'Tutup',
+    'filter' => 'Filter',
+    'filter_reset' => 'Reset filter',
+    'filter_results' => ':count hasil ditemukan',
+    'filter_search' => 'Cari',
+    'filter_remove' => 'Hapus filter: :filter',
+    'breadcrumb' => 'Jejak halaman',
 ];

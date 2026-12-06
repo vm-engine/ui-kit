@@ -59,4 +59,10 @@ return [
     'toast_warning' => 'Warning',
     'toast_danger' => 'Error',
     'dismiss' => 'Dismiss',
+    'filter' => 'Filter',
+    'filter_reset' => 'Reset filters',
+    'filter_results' => ':count results',
+    'filter_search' => 'Search',
+    'filter_remove' => 'Remove filter: :filter',
+    'breadcrumb' => 'Breadcrumb',
 ];

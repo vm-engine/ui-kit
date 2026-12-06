@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- **`<x-ui::page-header>`:** an admin page heading: the title, then the description on the left and the breadcrumb trail on the right of one line.
+- **`<x-ui::filter-bar>`, `<x-ui::filter-select>`, `<x-ui::filter-field>`:** the list toolbar as one standard. A "Filter" button on the left toggles a collapsed panel (animated, and open when a filter is active) holding a labelled search bound to `searchQuery` (`:search="false"` for a list without one), the list's own filters, a reset button, removable chips and the match count. The list's actions sit on the right. Selects and other controls share one width. English and Indonesian translations for the filter, reset, count and chip labels. The bar chips the search term and every filter that has a value (read from the controls, so no per-page code), and always shows the match count; `filter-field` takes optional `model` and `label` for that.
+
 ## 0.2.0 (2026-12-03)
 
 ### Added

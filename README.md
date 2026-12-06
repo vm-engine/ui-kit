@@ -290,6 +290,34 @@ The split pane remembers its width per `storage-key` and resizes by drag or ←/
 
 Stat tile props (Synapse parity): `icon`, `color`, `label`, `value`, `value-color`, `bordered`, `variant` (`tile`/`card`), `icon-position` (`left`/`title`/`background`), `icon-background`, `tinted`, `sublabel`, `sublabel-color`, `href`, `clickable`.
 
+### filter-bar, filter-select, filter-field
+
+The toolbar every list shares. A "Filter" button on the left toggles a collapsed panel (search, the list's own filters in the default slot, reset); the `actions` slot sits on the right. The panel starts collapsed, and open when `active` is true. Removable chips and the match count sit inside the panel while a filter is active.
+
+```blade
+<x-ui::filter-bar
+    :placeholder="__('Search name or email...')"   {{-- also the search input's aria-label --}}
+    :active="$this->hasActiveFilters()"            {{-- shows reset and the count --}}
+    :total="$rows->total()"                        {{-- null hides the count --}}
+    :chips="$this->dateChips()"                    {{-- [['label' => 'From: 01/10/2026', 'clear' => "$set('fromDate', '')"]] --}}
+>
+    <x-ui::filter-select model="status" :label="__('Status')">
+        <flux:select.option value="">{{ __('All statuses') }}</flux:select.option>
+        <flux:select.option value="active">{{ __('Active') }}</flux:select.option>
+    </x-ui::filter-select>
+
+    <x-ui::filter-field model="rumpunId" :label="__('Rumpun')"><x-ui::adv-select wire:model.live="rumpunId" :options="$options" /></x-ui::filter-field>
+
+    <x-slot:actions>
+        <flux:button variant="primary" icon="plus">{{ __('Add') }}</flux:button>
+    </x-slot:actions>
+</x-ui::filter-bar>
+```
+
+The bar shows a chip for the search term and for every filter that has a value, read from the controls themselves: `filter-select` (and `filter-field` when given `model` and `label`) mark their control, so no extra code is needed. Clicking a chip clears that filter. The match count is always shown. Pass `chips` only for filters that live outside the bar (such as a date-range modal).
+
+The search is bound to `searchQuery` and reset calls `resetFilters` (the wire-util list traits); override with `search="..."` and `reset="..."`. `filter-select` and `filter-field` share one width (`sm:w-56`, full width on phones); pass `width="sm:w-72"` for the rare wider control.
+
 ### toastr
 
 A toast stack for flash messages and one-off notices. Place `<x-ui::toastr />` once in the layout, outside any Livewire component. It shows:
