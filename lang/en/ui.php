@@ -14,7 +14,7 @@ return [
     'copy_failed' => 'Copy failed',
     'generate' => 'Generate password',
     'use_password' => 'Use this password',
-    'password_placeholder' => 'Generate a password',
+    'password_placeholder' => 'Generate a random password',
     'progress' => 'Progress',
     'toggle_panel' => 'Toggle panel',
     'resize_panel' => 'Resize panel',

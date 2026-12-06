@@ -14,7 +14,7 @@ return [
     'copy_failed' => 'Gagal menyalin',
     'generate' => 'Buat kata sandi',
     'use_password' => 'Gunakan kata sandi ini',
-    'password_placeholder' => 'Buat kata sandi',
+    'password_placeholder' => 'Buat kata sandi acak',
     'progress' => 'Progres',
     'toggle_panel' => 'Buka/tutup panel',
     'resize_panel' => 'Ubah ukuran panel',

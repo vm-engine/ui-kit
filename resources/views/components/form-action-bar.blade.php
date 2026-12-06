@@ -7,7 +7,7 @@
 <div
     {{ $attributes->class('sticky bottom-0 z-10 flex items-center justify-between gap-4 border-t border-zinc-200 bg-white/90 px-4 py-3 backdrop-blur dark:border-white/10 dark:bg-zinc-800/90') }}>
     @if ($hintText() !== null)
-        <flux:text>
+        <flux:text class="hidden sm:block">
             @if ($showsRequiredMarker())
                 <span
                     class="text-red-500"
@@ -20,12 +20,12 @@
         <span></span>
     @endif
 
-    <div class="flex items-center gap-2">
+    <div class="ms-auto flex items-center gap-2">
         @if (filled($cancelUrl))
             <flux:button
                 :href="$cancelUrl"
                 wire:navigate
-                variant="ghost"
+                variant="outline"
                 icon="x-mark"
             >{{ __('ui-kit::ui.cancel') }}</flux:button>
         @endif
