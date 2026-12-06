@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1 (2026-12-07)
+
+### Changed
+
+- **`<x-ui::form-action-bar>`:** the cancel button is outlined instead of borderless, and the "required" hint is hidden below the `sm` breakpoint so it no longer wraps on phones (the buttons stay right-aligned).
+- **`<x-ui::password-generator>`:** the field reads "Buat kata sandi acak" / "Generate a random password", so it no longer looks like another password input.
+
 ## 0.3.0 (2026-12-06)
 
 ### Added
