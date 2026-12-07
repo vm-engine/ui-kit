@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.2 (2026-12-07)
+
+### Fixed
+
+- **`<x-ui::rte>`:** the Jodit status bar no longer shows character and word counts, the element path or "Powered by"; only the resize handle remains.
+
 ## 0.3.1 (2026-12-07)
 
 ### Changed
