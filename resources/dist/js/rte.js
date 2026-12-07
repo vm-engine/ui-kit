@@ -47,6 +47,11 @@
                 this.editor = window.Jodit.make(textarea, Object.assign({
                     height: config.height,
                     toolbarAdaptive: false,
+                    // Empties the status bar down to its resize handle (`statusbar: false` leaves it full).
+                    showCharsCounter: false,
+                    showWordsCounter: false,
+                    showXPathInStatusbar: false,
+                    hidePoweredByJodit: true,
                     askBeforePasteHTML: false,
                     askBeforePasteFromWord: false,
                     defaultActionOnPaste: 'insert_clear_html',
